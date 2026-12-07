@@ -24,6 +24,30 @@
           "value": "此不等式对每个整数 n 与指数 k 给出统一下界，以量化三种算术函数的两两和之间的差异。"
         }
       },
+      "review": {
+        "boundary_cases": "The pair n = 2 and k = 1 satisfies both lower bounds and gives three positive pair sums. The n and n+1 factors in the right denominator are positive throughout the stated domain.",
+        "correspondence": {
+          "conclusion": "Then (x^k + y^k + z^k)(1/x^k + 1/y^k + 1/z^k) ≥ [5 n^k (n+1)^k + 2 (n+1)^(2k) + 2 n^(2k)] / [n^k (n+1)^k].",
+          "correspondence": "The positive proposition retains the original ≥ direction and every exponent. Each power on the left applies to an entire pair sum, and the right denominator is the product of the kth powers of n and n+1.",
+          "definitions": "Here φ is Euler’s totient, ψ is Dedekind’s function ψ(n) = (n / ∏_{p|n} p) ∏_{p|n}(p+1) over distinct prime divisors p, and σ is the sum of the positive divisors. The bound and reciprocals are interpreted in the real numbers.",
+          "hypotheses": "Natural number quantifiers range over all integers satisfying n ≥ 2 and k ≥ 1. The reciprocals and rational expression are real numbers.",
+          "reviewer": "site-review-r525uAtODeQwHrlhXTBbKSJc2eJMecbvmcAahmtdjV4",
+          "scope": "The positive proposition retains the original ≥ direction and every exponent. Each power on the left applies to an entire pair sum, and the right denominator is the product of the kth powers of n and n+1.",
+          "source_statement": "For every pair of integers n ≥ 2 and k ≥ 1, let x = φ(n) + ψ(n), y = φ(n) + σ(n), and z = ψ(n) + σ(n). Then (x^k + y^k + z^k)(1/x^k + 1/y^k + 1/z^k) ≥ [5 n^k (n+1)^k + 2 (n+1)^(2k) + 2 n^(2k)] / [n^k (n+1)^k]."
+        },
+        "dependencies": "Euler totient and the sum of divisors are Mathlib functions. Dedekind psi is defined over distinct prime divisors; their product divides n so the natural quotient has no rounding loss.",
+        "domains": "Natural number quantifiers range over all integers satisfying n ≥ 2 and k ≥ 1. The reciprocals and rational expression are real numbers.",
+        "evidence": {
+          "audit_sha256": "3123daf9d5fb7bd9af829650816b2c76cffb5a44fd85ad19b282bdbfd04aae3d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "56dd0baafee7af989bbf4fedaa5d377f8a8d342d7dd98b926bca3924435e5503"
+        },
+        "nonvacuity": "The pair n = 2 and k = 1 satisfies both lower bounds and gives three positive pair sums. The n and n+1 factors in the right denominator are positive throughout the stated domain.",
+        "preparer": "site-publication-866a52705672cb8d69e4b62987f9ed81a06e9446",
+        "reviewer": "site-review-r525uAtODeQwHrlhXTBbKSJc2eJMecbvmcAahmtdjV4",
+        "source_sha256": "6123faf9231132b0f9b6c9644a5c63752c65c221d0dcaf7bc5a1e07e4746c3d7",
+        "target_digest": "9b2847d6f869ba4d36f1364e363c3e270d5ab1e137ac9b20ed0ebdb29ca91446"
+      },
       "source": {
         "authors": [
           "S. I. Dimitrov"
@@ -34,7 +58,7 @@
         "revision": "866a52705672cb8d69e4b62987f9ed81a06e9446",
         "sha256": "6123faf9231132b0f9b6c9644a5c63752c65c221d0dcaf7bc5a1e07e4746c3d7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9b2847d6f869ba4d36f1364e363c3e270d5ab1e137ac9b20ed0ebdb29ca91446"
     }
   }

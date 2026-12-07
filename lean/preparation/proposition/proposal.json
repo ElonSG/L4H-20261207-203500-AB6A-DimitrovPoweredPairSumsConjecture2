@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers n ≥ 2 and k ≥ 1",
+      "id": "domain",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "ψ is Dedekind’s function ψ(n) = (n / ∏_{p|n} p) ∏_{p|n}(p+1) over distinct prime divisors p",
+      "id": "psi",
+      "lean_fragment": "let psi : ℕ := n / n.primeFactors.prod (fun p => p) * n.primeFactors.prod (fun p => p + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let x = φ(n) + ψ(n), y = φ(n) + σ(n), and z = ψ(n) + σ(n).",
+      "id": "pair-sums",
+      "lean_fragment": "let x : ℝ := (Nat.totient n : ℝ) + (psi : ℝ)\n  let y : ℝ := (Nat.totient n : ℝ) + (ArithmeticFunction.sigma 1 n : ℝ)\n  let z : ℝ := (psi : ℝ) + (ArithmeticFunction.sigma 1 n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then (x^k + y^k + z^k)(1/x^k + 1/y^k + 1/z^k) ≥ [5 n^k (n+1)^k + 2 (n+1)^(2k) + 2 n^(2k)] / [n^k (n+1)^k].",
+      "id": "inequality",
+      "lean_fragment": "(x ^ k + y ^ k + z ^ k) * (1 / x ^ k + 1 / y ^ k + 1 / z ^ k) ≥\n    (5 * (n : ℝ) ^ k * ((n : ℝ) + 1) ^ k +\n      2 * ((n : ℝ) + 1) ^ (2 * k) + 2 * (n : ℝ) ^ (2 * k)) /\n    ((n : ℝ) ^ k * ((n : ℝ) + 1) ^ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-866a52705672cb8d69e4b62987f9ed81a06e9446",
+  "reading": {
+    "en": {
+      "contribution": "The positive proposition retains the original ≥ direction and every exponent. Each power on the left applies to an entire pair sum, and the right denominator is the product of the kth powers of n and n+1.",
+      "credit": "S. I. Dimitrov posed Conjecture 2 and proved the case k = 1 in Theorem 2. The trureturing theorem DimitrovPairSumC2.result proves all positive exponents. Its proof uses a modified Apache-2.0 port of the algebraic normalization from pro20541/dimitrov-conjectures-lean, directed by Michael Mazur with substantive OpenAI Codex generation disclosed there.",
+      "motivation": "The inequality controls the relative sizes of the three pairwise sums, uniformly in the integer n and the exponent k.",
+      "statement": "For every pair of integers n ≥ 2 and k ≥ 1, let x = φ(n) + ψ(n), y = φ(n) + σ(n), and z = ψ(n) + σ(n). Then (x^k + y^k + z^k)(1/x^k + 1/y^k + 1/z^k) ≥ [5 n^k (n+1)^k + 2 (n+1)^(2k) + 2 n^(2k)] / [n^k (n+1)^k].",
+      "title": "Dimitrov’s Conjecture 2 on powered pair sums of φ, ψ and σ"
+    },
+    "zh": {
+      "contribution": "对每对整数 n ≥ 2、k ≥ 1，令 x = φ(n) + ψ(n)、y = φ(n) + σ(n)、z = ψ(n) + σ(n)。则 (x^k + y^k + z^k)(1/x^k + 1/y^k + 1/z^k) ≥ [5 n^k (n+1)^k + 2 (n+1)^(2k) + 2 n^(2k)] / [n^k (n+1)^k]。",
+      "credit": "S. I. Dimitrov 提出猜想 2 并在定理 2 中证明 k = 1。trureturing 的 DimitrovPairSumC2.result 覆盖所有正整数指数。其中的代数归一化从 pro20541/dimitrov-conjectures-lean 按 Apache-2.0 修改移植；该项目由 Michael Mazur 指导，并披露 OpenAI Codex 的实质生成贡献。",
+      "motivation": "此不等式对每个整数 n 与指数 k 给出统一下界，以量化三种算术函数的两两和之间的差异。",
+      "statement": "对每对整数 n ≥ 2、k ≥ 1，令 x = φ(n) + ψ(n)、y = φ(n) + σ(n)、z = ψ(n) + σ(n)。则 (x^k + y^k + z^k)(1/x^k + 1/y^k + 1/z^k) ≥ [5 n^k (n+1)^k + 2 (n+1)^(2k) + 2 n^(2k)] / [n^k (n+1)^k]。",
+      "title": "Dimitrov 关于 φ、ψ、σ 两两和的幂的猜想 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-203500-AB6A-DimitrovPoweredPairSumsConjecture2",
+  "review_scope": {
+    "boundary_cases": "The pair n = 2 and k = 1 satisfies both lower bounds and gives three positive pair sums. The n and n+1 factors in the right denominator are positive throughout the stated domain.",
+    "correspondence": {
+      "conclusion": "Then (x^k + y^k + z^k)(1/x^k + 1/y^k + 1/z^k) ≥ [5 n^k (n+1)^k + 2 (n+1)^(2k) + 2 n^(2k)] / [n^k (n+1)^k].",
+      "correspondence": "The positive proposition retains the original ≥ direction and every exponent. Each power on the left applies to an entire pair sum, and the right denominator is the product of the kth powers of n and n+1.",
+      "definitions": "Here φ is Euler’s totient, ψ is Dedekind’s function ψ(n) = (n / ∏_{p|n} p) ∏_{p|n}(p+1) over distinct prime divisors p, and σ is the sum of the positive divisors. The bound and reciprocals are interpreted in the real numbers.",
+      "hypotheses": "Natural number quantifiers range over all integers satisfying n ≥ 2 and k ≥ 1. The reciprocals and rational expression are real numbers.",
+      "reviewer": "site-review-r525uAtODeQwHrlhXTBbKSJc2eJMecbvmcAahmtdjV4",
+      "scope": "The positive proposition retains the original ≥ direction and every exponent. Each power on the left applies to an entire pair sum, and the right denominator is the product of the kth powers of n and n+1.",
+      "source_statement": "For every pair of integers n ≥ 2 and k ≥ 1, let x = φ(n) + ψ(n), y = φ(n) + σ(n), and z = ψ(n) + σ(n). Then (x^k + y^k + z^k)(1/x^k + 1/y^k + 1/z^k) ≥ [5 n^k (n+1)^k + 2 (n+1)^(2k) + 2 n^(2k)] / [n^k (n+1)^k]."
+    },
+    "dependencies": "Euler totient and the sum of divisors are Mathlib functions. Dedekind psi is defined over distinct prime divisors; their product divides n so the natural quotient has no rounding loss.",
+    "domains": "Natural number quantifiers range over all integers satisfying n ≥ 2 and k ≥ 1. The reciprocals and rational expression are real numbers.",
+    "nonvacuity": "The pair n = 2 and k = 1 satisfies both lower bounds and gives three positive pair sums. The n and n+1 factors in the right denominator are positive throughout the stated domain.",
+    "preparer": "site-publication-866a52705672cb8d69e4b62987f9ed81a06e9446",
+    "reviewer": "site-review-r525uAtODeQwHrlhXTBbKSJc2eJMecbvmcAahmtdjV4",
+    "source_sha256": "6123faf9231132b0f9b6c9644a5c63752c65c221d0dcaf7bc5a1e07e4746c3d7",
+    "target_digest": "9b2847d6f869ba4d36f1364e363c3e270d5ab1e137ac9b20ed0ebdb29ca91446"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. I. Dimitrov"
+    ],
+    "locator": "arXiv:2606.12484v1, §2, Conjecture 2. Theorem 2 supplies the exponent-one special case.",
+    "path": "README.md",
+    "prior_credit": "S. I. Dimitrov posed Conjecture 2 and proved the case k = 1 in Theorem 2. The trureturing theorem DimitrovPairSumC2.result proves all positive exponents. Its proof uses a modified Apache-2.0 port of the algebraic normalization from pro20541/dimitrov-conjectures-lean, directed by Michael Mazur with substantive OpenAI Codex generation disclosed there.",
+    "revision": "866a52705672cb8d69e4b62987f9ed81a06e9446",
+    "sha256": "6123faf9231132b0f9b6c9644a5c63752c65c221d0dcaf7bc5a1e07e4746c3d7"
+  },
+  "source_digest": "6123faf9231132b0f9b6c9644a5c63752c65c221d0dcaf7bc5a1e07e4746c3d7",
+  "sources": {
+    "README.md": {
+      "sha256": "6123faf9231132b0f9b6c9644a5c63752c65c221d0dcaf7bc5a1e07e4746c3d7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 1 ≤ k →\n  let psi : ℕ := n / n.primeFactors.prod (fun p => p) * n.primeFactors.prod (fun p => p + 1)\n  let x : ℝ := (Nat.totient n : ℝ) + (psi : ℝ)\n  let y : ℝ := (Nat.totient n : ℝ) + (ArithmeticFunction.sigma 1 n : ℝ)\n  let z : ℝ := (psi : ℝ) + (ArithmeticFunction.sigma 1 n : ℝ)\n  (x ^ k + y ^ k + z ^ k) * (1 / x ^ k + 1 / y ^ k + 1 / z ^ k) ≥\n    (5 * (n : ℝ) ^ k * ((n : ℝ) + 1) ^ k +\n      2 * ((n : ℝ) + 1) ^ (2 * k) + 2 * (n : ℝ) ^ (2 * k)) /\n    ((n : ℝ) ^ k * ((n : ℝ) + 1) ^ k)\n)\n",
+    "state": "preparing",
+    "target_digest": "9b2847d6f869ba4d36f1364e363c3e270d5ab1e137ac9b20ed0ebdb29ca91446"
+  },
+  "target_id": "proposition"
+}

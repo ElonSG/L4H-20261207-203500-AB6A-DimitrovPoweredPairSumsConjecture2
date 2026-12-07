@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and negative inputs are excluded by the author; k=1 remains included.",
+      "clause": "domain",
+      "conclusion": "All n and k of Conjecture 2 are included.",
+      "definitions": "Natural numbers restricted this way represent exactly the positive integers in the original ranges.",
+      "dependencies": "Lean Nat order is sufficient on this domain.",
+      "hypotheses": "The two integer lower bounds are explicit antecedents.",
+      "nonvacuity": "The pair n=2, k=1 is admitted.",
+      "quantifiers": "Every n at least 2 and every k at least 1.",
+      "scope_and_credit": "S. I. Dimitrov, Conjecture 2 of the first arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Prime powers retain their multiplicity in n divided by its radical.",
+      "clause": "psi",
+      "conclusion": "Each distinct prime divisor contributes its single factor 1+1/p to n times that product.",
+      "definitions": "The formula n divided by the radical times the product of p+1 equals Dedekind psi.",
+      "dependencies": "The products over Nat.primeFactors match the fixed upstream definition.",
+      "hypotheses": "n is positive and the product of its distinct prime factors divides n.",
+      "nonvacuity": "At n=2 the displayed expression gives 3; at n=4 it gives 6.",
+      "quantifiers": "The arithmetic function is evaluated at each n in the full domain.",
+      "scope_and_credit": "The input function is the Dedekind function in Dimitrov’s original conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal values at a prime retain separate occurrences in the three-term sums.",
+      "clause": "pair-sums",
+      "conclusion": "The locals x, y and z give exactly phi+psi, phi+sigma and psi+sigma.",
+      "definitions": "Euler totient, Dedekind psi and the divisor sum are cast to real numbers before addition.",
+      "dependencies": "ArithmeticFunction.sigma 1 gives the ordinary sum of positive divisors.",
+      "hypotheses": "The functions are positive on n ≥ 2, so each pair sum is positive.",
+      "nonvacuity": "At n=2 their values are 4, 4 and 6.",
+      "quantifiers": "All three unordered pairs from the three values at the same n are used for each k.",
+      "scope_and_credit": "The three pairs are printed individually in Conjecture 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The term (n+1)^(2k) is distinct from a power of n, and the original ≥ direction includes equality.",
+      "clause": "inequality",
+      "conclusion": "The left product is at least the fraction with numerator 5 n^k (n+1)^k + 2 (n+1)^(2k) + 2 n^(2k).",
+      "definitions": "Natural powers and real division express the reciprocal powers and the stated rational bound.",
+      "dependencies": "The fixed formal proof identifies the written fraction with its normalized form; its source attributes the ported identity to the Mazur-led development.",
+      "hypotheses": "All bases and both denominator factors are positive under the lower bounds.",
+      "nonvacuity": "At n=2, k=1 the two sides are both 28/3.",
+      "quantifiers": "The bound applies uniformly at every admissible pair n and k.",
+      "scope_and_credit": "The target includes every exponent. The paper’s k=1 result and the later complete formal proof are credited separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "56dd0baafee7af989bbf4fedaa5d377f8a8d342d7dd98b926bca3924435e5503",
+  "repository": "lean4human/L4H-20261207-203500-AB6A-DimitrovPoweredPairSumsConjecture2",
+  "reviewer_operation": "site-review-r525uAtODeQwHrlhXTBbKSJc2eJMecbvmcAahmtdjV4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the three pair sums, their k-th powers and reciprocals, and all terms of the right side against arXiv:2606.12484v1 Conjecture 2. The domain starts at n=2 and k=1. The preprint gives the k=1 case. The cited formal theorem covers the full range.",
+  "source_digest": "6123faf9231132b0f9b6c9644a5c63752c65c221d0dcaf7bc5a1e07e4746c3d7",
+  "target_id": "proposition"
+}

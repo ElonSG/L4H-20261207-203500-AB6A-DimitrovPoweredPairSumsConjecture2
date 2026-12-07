@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-203500-AB6A-DimitrovPoweredPairSumsConjecture2",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers n ≥ 2 and k ≥ 1, let x = φ(n) + ψ(n), y = φ(n) + σ(n), and z = ψ(n) + σ(n). Then (x^k + y^k + z^k)(1/x^k + 1/y^k + 1/z^k) ≥ [5 n^k (n+1)^k + 2 (n+1)^(2k) + 2 n^(2k)] / [n^k (n+1)^k].",
+          "title": "Dimitrov’s Conjecture 2 on powered pair sums of φ, ψ and σ",
+          "value": "The inequality controls the relative sizes of the three pairwise sums, uniformly in the integer n and the exponent k."
+        },
+        "zh": {
+          "statement": "对每对整数 n ≥ 2、k ≥ 1，令 x = φ(n) + ψ(n)、y = φ(n) + σ(n)、z = ψ(n) + σ(n)。则 (x^k + y^k + z^k)(1/x^k + 1/y^k + 1/z^k) ≥ [5 n^k (n+1)^k + 2 (n+1)^(2k) + 2 n^(2k)] / [n^k (n+1)^k]。",
+          "title": "Dimitrov 关于 φ、ψ、σ 两两和的幂的猜想 2",
+          "value": "此不等式对每个整数 n 与指数 k 给出统一下界，以量化三种算术函数的两两和之间的差异。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. I. Dimitrov"
+        ],
+        "locator": "arXiv:2606.12484v1, §2, Conjecture 2. Theorem 2 supplies the exponent-one special case.",
+        "path": "README.md",
+        "prior_credit": "S. I. Dimitrov posed Conjecture 2 and proved the case k = 1 in Theorem 2. The trureturing theorem DimitrovPairSumC2.result proves all positive exponents. Its proof uses a modified Apache-2.0 port of the algebraic normalization from pro20541/dimitrov-conjectures-lean, directed by Michael Mazur with substantive OpenAI Codex generation disclosed there.",
+        "revision": "866a52705672cb8d69e4b62987f9ed81a06e9446",
+        "sha256": "6123faf9231132b0f9b6c9644a5c63752c65c221d0dcaf7bc5a1e07e4746c3d7"
+      },
+      "state": "preparing",
+      "target_digest": "9b2847d6f869ba4d36f1364e363c3e270d5ab1e137ac9b20ed0ebdb29ca91446"
+    }
+  }
 }
